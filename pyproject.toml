@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "envdoctor"
+version = "0.1.0"
+description = "Diagnose .env configuration drift, secret leaks, and local developer toolchain health."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Anwin CM", email = "Anwincm8@gmail.com" }]
+keywords = ["dotenv", "env", "cli", "devtools", "diagnostics", "ci"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+envdoctor = "envdoctor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
